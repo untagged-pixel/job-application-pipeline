@@ -1,0 +1,4 @@
+DateApplied,Company,Role,Category,ResumeUsed,Location,Source,Status,FollowUpDate,Historical,Notes
+2026-03-01,ExampleCorp,Security Analyst,Security,security_resume_v1.pdf,Remote,Company Site,Applied,,No,Example record for repository demo
+2026-03-03,Northwind,Cybersecurity Engineer,Security,security_resume_v1.pdf,Charlotte NC,LinkedIn,Interview,2026-03-10,No,Example interview pipeline record
+2026-02-20,Contoso,SOC Analyst,Security,security_resume_v1.pdf,Remote,PDF backfill,Rejected,,Yes,Imported from historical PDF example

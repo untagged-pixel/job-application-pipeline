@@ -1,0 +1,17 @@
+# Personal / operational data
+*.log
+*.tmp
+*.bak
+
+# Local datasets
+job_applications.csv
+
+# Private evidence
+job-history/
+*.private.pdf
+
+# PowerShell / editor noise
+*.ps1~
+.vscode/
+.DS_Store
+Thumbs.db

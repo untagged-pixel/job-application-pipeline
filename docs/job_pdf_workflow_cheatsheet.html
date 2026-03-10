@@ -1,0 +1,130 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Job PDF Workflow Cheat Sheet</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    color: #111;
+    line-height: 1.45;
+}
+h1, h2 {
+    color: #0f3d66;
+    margin-bottom: 8px;
+}
+h1 {
+    border-bottom: 2px solid #0f3d66;
+    padding-bottom: 6px;
+}
+code, pre {
+    font-family: Consolas, monospace;
+    background: #f4f6f8;
+    border: 1px solid #d8dee4;
+    border-radius: 4px;
+}
+code {
+    padding: 2px 5px;
+}
+pre {
+    padding: 10px;
+    white-space: pre-wrap;
+}
+.box {
+    border: 1px solid #cfd8e3;
+    background: #f8fbff;
+    padding: 12px;
+    margin: 14px 0;
+    border-radius: 6px;
+}
+ul {
+    margin-top: 6px;
+}
+</style>
+</head>
+<body>
+<h1>Job PDF Workflow Cheat Sheet</h1>
+
+<div class="box">
+<b>Purpose</b><br>
+Capture job application evidence as PDFs, rename consistently, import into the CSV tracker, and archive processed files.
+</div>
+
+<h2>Core Workflow</h2>
+<ol>
+<li>Apply for a job.</li>
+<li>Use <b>Print to PDF</b> on the confirmation, rejection, or status page/email.</li>
+<li>Save the PDF anywhere convenient, usually <code>Downloads</code>.</li>
+<li>Run the pipeline command in PowerShell.</li>
+<li>Enter the job metadata when prompted.</li>
+<li>The system renames, imports, and archives the PDF automatically.</li>
+</ol>
+
+<h2>Main Command</h2>
+<pre>add-job-pdf "C:\Users\benjamin\Downloads\example.pdf"</pre>
+
+<h2>Prompt Inputs</h2>
+<ul>
+<li><b>Date applied</b>: <code>YYYY-MM-DD</code></li>
+<li><b>Company</b>: plain name, example <code>Bank of America</code></li>
+<li><b>Role</b>: plain role name, example <code>Information Security Endpoint Engineer</code></li>
+<li><b>Status</b>: example <code>Applied</code>, <code>Rejected</code>, <code>Interview</code></li>
+</ul>
+
+<h2>What the Pipeline Does</h2>
+<ul>
+<li>Sanitizes the metadata</li>
+<li>Renames the file to the standard format</li>
+<li>Moves it into the staging/import flow</li>
+<li>Appends a row into <code>C:\Lab\job_applications.csv</code></li>
+<li>Archives the processed PDF</li>
+</ul>
+
+<h2>Standard Filename Format</h2>
+<pre>YYYY-MM-DD_Company_Role_Status.pdf</pre>
+
+<h2>Example Output Filename</h2>
+<pre>2026-03-10_Mercury-Insurance_Security-Engineer_Applied.pdf</pre>
+
+<h2>Key Paths</h2>
+<pre>C:\Lab\job-history\new
+C:\Lab\job-history\processed
+C:\Lab\job_applications.csv
+C:\Lab\scripts\tools\stage-job-pdf.ps1
+C:\Lab\scripts\tools\import-job-pdfs.ps1</pre>
+
+<h2>Useful Commands</h2>
+
+<p><b>Run the full pipeline</b></p>
+<pre>add-job-pdf "C:\Users\benjamin\Downloads\file.pdf"</pre>
+
+<p><b>Only stage and rename a PDF</b></p>
+<pre>stage-job-pdf "C:\Users\benjamin\Downloads\file.pdf"</pre>
+
+<p><b>Import any staged PDFs</b></p>
+<pre>import-job-pdfs</pre>
+
+<p><b>View the tracker</b></p>
+<pre>Get-Content "C:\Lab\job_applications.csv"</pre>
+
+<p><b>Open the processed archive</b></p>
+<pre>ii "C:\Lab\job-history\processed"</pre>
+
+<h2>Failure Checks</h2>
+<ul>
+<li>If <code>add-job-pdf</code> is not recognized, run <code>. $PROFILE</code></li>
+<li>If a PDF path fails, verify the file exists with <code>Test-Path "full-path"</code></li>
+<li>If import skips a file, the filename pattern is probably wrong</li>
+<li>If duplicates are skipped, the CSV already has the same DateApplied + Company + Role key</li>
+</ul>
+
+<h2>Operating Rule</h2>
+<div class="box">
+PDFs are evidence.<br>
+The CSV is the operating dataset.<br>
+The scripts are the control layer.
+</div>
+
+</body>
+</html>
